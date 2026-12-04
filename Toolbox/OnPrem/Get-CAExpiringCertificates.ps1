@@ -134,3 +134,4 @@ $open = @($report | Where-Object Status -eq 'Expires soon')
 $report | Sort-Object Status, NotAfter | Format-Table Status, CommonName, Template, NotAfter, Requester -AutoSize
 Write-Host ("{0} certificates expire within {1} days, {2} of them without a successor. Report: {3}" -f @($report).Count, $Days, $open.Count, $file) -ForegroundColor $(if ($open.Count) { 'Yellow' } else { 'Green' })
 if ($open.Count) { exit 1 }
+exit 0

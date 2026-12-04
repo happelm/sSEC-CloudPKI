@@ -155,3 +155,4 @@ if ($bad.Count) {
     exit 1
 }
 Write-Host ("All {0} CRLs OK." -f @($results).Count) -ForegroundColor Green
+exit 0
