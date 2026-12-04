@@ -2,7 +2,7 @@
 
 Published at **https://happelm.github.io/sSEC-CloudPKI/**
 
-Lab instructions for the three-day course **sSEC-CloudPKI – Smart Hybrid PKI with Windows Server and Intune (Cloud PKI)** at ETC. You build a two-tier PKI with Windows Server 2025, run the full certificate lifecycle on it, secure it against the known AD CS attack paths, and extend it to the cloud: a Microsoft Cloud PKI issuing CA under your own root, certificates for Intune-managed devices, and passwordless sign-in to Microsoft Entra ID with certificates.
+Lab instructions for the three-day course **sSEC-CloudPKI – Smart Hybrid PKI with Windows Server and Intune (Cloud PKI)**. You build a two-tier PKI with Windows Server 2025, run the full certificate lifecycle on it, secure it against the known AD CS attack paths, and extend it to the cloud: a Microsoft Cloud PKI issuing CA under your own root, certificates for Intune-managed devices, and passwordless sign-in to Microsoft Entra ID with certificates.
 
 **Lab environment:** Hyper-V virtual machines in the domain `smart.etc` (Lab 0.1) and a Microsoft 365 E5 tenant for Day 3. Lab files: [Labfiles](https://github.com/happelm/sSEC-CloudPKI/tree/main/Labfiles). Scripts: [Toolbox](https://github.com/happelm/sSEC-CloudPKI/tree/main/Toolbox).
 

@@ -10,7 +10,7 @@ How this course is run: the flow of each day, the demos, and what has cost time 
 
 ## The course in one picture
 
-| Day | ETC agenda | Labs | Core message |
+| Day | Agenda | Labs | Core message |
 |---|---|---|---|
 | [Day 1](Day1.html) | Cryptography and PKI fundamentals | 0.1, 1.1–1.3 (+ 2.1 if time) | Trust is a chain you can read – key identifiers, signatures, CDP and AIA |
 | [Day 2](Day2.html) | Building and operating an on-prem PKI | 2.1–2.9 | A PKI is Tier 0: every template is an access decision, every CRL a dependency |
