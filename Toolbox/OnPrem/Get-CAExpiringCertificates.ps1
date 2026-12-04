@@ -107,6 +107,7 @@ catch { Write-Warning 'Could not read the templates from Active Directory - temp
 foreach ($c in @($expiring) + @($later)) {
     $oid = ($c.Template -split '\s')[0]
     if ($oidToName.ContainsKey($oid)) { $c.Template = $oidToName[$oid] }
+    elseif ($c.Template -match '^[\d\.]+\s+(\S.*)$') { $c.Template = $Matches[1] }   # "OID Name" without AD
 }
 
 if ($Template) {
