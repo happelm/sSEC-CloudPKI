@@ -1,0 +1,15 @@
+[Version]
+Signature="$Windows NT$"
+
+[certsrv_server]
+RenewalKeyLength=4096
+RenewalValidityPeriodUnits=15
+RenewalValidityPeriod=years
+CRLPeriod=days
+CRLPeriodUnits=8
+CRLDeltaPeriod=hours
+CRLDeltaPeriodUnits=3
+CRLOverlapPeriod=hours
+CRLOverlapUnits=3
+LoadDefaultTemplates=0
+AlternateSignatureAlgorithm=0

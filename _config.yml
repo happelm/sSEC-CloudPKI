@@ -1,0 +1,9 @@
+title: sSEC-CloudPKI Lab Instructions
+description: Smart hybrid PKI with Windows Server and Intune Cloud PKI – lab instructions and trainer playbook
+theme: jekyll-theme-primer
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+exclude:
+  - README.md
