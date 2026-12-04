@@ -44,14 +44,7 @@ All machines run Windows Server 2025 or Windows 11 in the domain `smart.etc`.
 
 ### What you build
 
-```text
-Day 1                        Day 2                                 Day 3
-RootCA (offline)             Templates, enrollment, autoenrollment Cloud Sync → Entra ID
-   │                         Web server, SAN, wildcard             WinAP1/2 → Intune
-   └── SubCA (enterprise) ─▶ Revocation, CRL, OCSP              ─▶ Cloud PKI issuing CA (BYOCA)
-        CRL/AIA over HTTP    Key archival, virtual smart card       SCEP certificates
-                             Audit and harden, strong mapping       Entra certificate-based authentication
-```
+![What you build on Day 1, Day 2 and Day 3](../../Media/course-flow.svg)
 
 At the end of Day 1 you have a two-tier PKI: the offline root CA `RootCA` and the enterprise CA `SubCA`. The certificate revocation lists and CA certificates are published over HTTP on `SUBCA`. Day 2 runs the full certificate lifecycle on this PKI and secures it. Day 3 extends it to the cloud: Intune Cloud PKI as an additional issuing CA under **your** root CA, and Entra ID accepting certificates for sign-in.
 

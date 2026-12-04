@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" width="960" height="410" font-family="'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Intune SCEP certificates: classic chain through Entra application proxy, NDES and the Intune Certificate Connector to AD CS, compared with Cloud PKI where the SCEP service and the issuing CA run in the cloud</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#243A5E"/></marker>
+  </defs>
+  <rect width="960" height="410" rx="10" fill="#FFFFFF"/>
+  <g text-anchor="middle" font-size="13" fill="#000000">
+  <!-- classic -->
+  <text x="24" y="32" text-anchor="start" font-size="12" font-weight="700" fill="#737373" letter-spacing="1.2">CLASSIC · NDES</text>
+  <rect x="300" y="46" width="180" height="44" rx="10" fill="#243A5E"/>
+  <text x="390" y="74" font-size="15" font-weight="700" fill="#FFFFFF">Intune</text>
+  <path d="M300,68 H114 V126" fill="none" stroke="#243A5E" stroke-width="2" marker-end="url(#a)"/>
+  <text x="200" y="61" font-size="12" fill="#737373">SCEP profile</text>
+  <path d="M578,126 V68 H482" fill="none" stroke="#243A5E" stroke-width="2" marker-end="url(#a)"/>
+  <text x="590" y="61" font-size="12" fill="#737373">connector checks the request</text>
+  <rect x="24" y="128" width="180" height="64" rx="10" fill="#0078D4"/>
+  <text x="114" y="155" font-size="15" font-weight="700" fill="#FFFFFF">Device</text>
+  <text x="114" y="176" fill="#FFFFFF">SCEP request</text>
+  <rect x="256" y="128" width="180" height="64" rx="10" fill="#FFFFFF" stroke="#D13438" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="346" y="155" font-size="15" font-weight="700" fill="#243A5E">App proxy</text>
+  <text x="346" y="176">connector publishes NDES</text>
+  <rect x="488" y="128" width="180" height="64" rx="10" fill="#FFFFFF" stroke="#D13438" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="578" y="155" font-size="15" font-weight="700" fill="#243A5E">NDES server</text>
+  <text x="578" y="176">+ Intune connector</text>
+  <rect x="720" y="128" width="216" height="64" rx="10" fill="#243A5E"/>
+  <text x="828" y="155" font-size="15" font-weight="700" fill="#FFFFFF">SubCA</text>
+  <text x="828" y="176" fill="#FFFFFF">AD CS issues</text>
+  <line x1="204" y1="160" x2="252" y2="160" stroke="#243A5E" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="436" y1="160" x2="484" y2="160" stroke="#243A5E" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="668" y1="160" x2="716" y2="160" stroke="#243A5E" stroke-width="2" marker-end="url(#a)"/>
+  <text x="462" y="218" font-size="12" font-weight="600" fill="#D13438">Dashed: components you run, patch and keep connected – where it usually breaks</text>
+  <line x1="24" y1="242" x2="936" y2="242" stroke="#D9D9D9"/>
+  <!-- cloud pki -->
+  <text x="24" y="274" text-anchor="start" font-size="12" font-weight="700" fill="#737373" letter-spacing="1.2">CLOUD PKI</text>
+  <rect x="236" y="256" width="700" height="132" rx="10" fill="#E8F3FC"/>
+  <text x="256" y="280" text-anchor="start" font-size="12" font-weight="700" fill="#0078D4" letter-spacing="1.2">MICROSOFT CLOUD</text>
+  <rect x="24" y="304" width="180" height="64" rx="10" fill="#0078D4"/>
+  <text x="114" y="331" font-size="15" font-weight="700" fill="#FFFFFF">Device</text>
+  <text x="114" y="352" fill="#FFFFFF">SCEP request</text>
+  <rect x="256" y="304" width="300" height="64" rx="10" fill="#FFFFFF" stroke="#D9D9D9"/>
+  <text x="406" y="331" font-size="15" font-weight="700" fill="#243A5E">Cloud PKI SCEP service</text>
+  <text x="406" y="352">profile and request checked by Intune</text>
+  <rect x="600" y="304" width="316" height="64" rx="10" fill="#008575"/>
+  <text x="758" y="331" font-size="15" font-weight="700" fill="#FFFFFF">Intune Issuing CA</text>
+  <text x="758" y="352" fill="#FFFFFF">issues · CRL and AIA hosted</text>
+  <line x1="204" y1="336" x2="252" y2="336" stroke="#243A5E" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="556" y1="336" x2="596" y2="336" stroke="#243A5E" stroke-width="2" marker-end="url(#a)"/>
+  </g>
+</svg>

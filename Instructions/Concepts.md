@@ -8,13 +8,7 @@ The ideas behind the labs on one page – for the evening after a lab day and fo
 
 ## The hierarchy of this course
 
-```text
-RootCA          offline, standalone, RSA 4096, 25 years, CRL every 6 months
- ├── SubCA      enterprise CA in smart.etc, CRL every 8 days, delta every 3 hours, OCSP
- │    └── users, computers, web servers, domain controllers, smart cards
- └── Intune Issuing CA   Cloud PKI (BYOCA), CRL every 7 days / after each revocation, hosted by Microsoft
-      └── Intune devices through SCEP – user and device certificates
-```
+![RootCA signs SubCA on-premises and the Cloud PKI Intune Issuing CA](../Media/pki-hierarchy.svg)
 
 **Why two tiers:** The root signs only CAs. Kept offline, its key is out of reach of malware and admins' mistakes. If an issuing CA is compromised, the root revokes it and signs a new one – every client keeps its trust anchor. A third tier (policy CA) adds separation for very large or regulated PKIs, and complexity for everybody else.
 
@@ -87,6 +81,8 @@ UPN or subject alone is no longer enough. Affects smart cards, Wi-Fi and VPN wit
 | CRL / AIA of the issuing CA's own certificate | Hosted by Microsoft | Defined by **your** root – must be reachable from where devices are |
 
 Both issue only through **SCEP** profiles to Intune-managed devices, with the CRL hosted by Microsoft (7 days, refreshed every 3.5 days and after each revocation). No NDES, no connector, no PKCS, no key archival. Up to three CAs per tenant. License: Microsoft 365 E5/E7 since July 2026, otherwise Intune Suite or the Cloud PKI add-on.
+
+![Classic SCEP through application proxy, NDES and connector compared with Cloud PKI](../Media/ndes-vs-cloud-pki.svg)
 
 ## Entra certificate-based authentication
 

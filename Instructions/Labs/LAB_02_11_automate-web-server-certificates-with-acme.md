@@ -19,13 +19,7 @@ Requires Labs 2.1 and 2.2. Internet access on the lab machines for the downloads
 
 ### How it fits together
 
-```text
-SRV1 (ACME client)            ACME server (IIS app)                SubCA (AD CS)
-win-acme ──── ACME (HTTPS) ──▶ ACME-Server-ADCS ─── DCOM request ──▶ template "ACME Web Server"
-   │  proves control of          │  checks the challenge               issues the certificate
-   │  srv1.smart.etc (http-01)   │  submits a CSR as its service account
-   ◀──────────── certificate ────┘
-```
+![ACME flow between SRV1, the ACME server and SubCA](../../Media/acme-flow.svg)
 
 The ACME client proves that it controls the DNS name – for example by placing a token on its own web server (*http-01*). The ACME server checks it and requests the certificate from the CA with its own account. The CA trusts the ACME server, not the web server.
 

@@ -16,7 +16,9 @@ Slides *Use-Case: Windows Smart Card Sign-in using Entra CBA*. On an Entra-joine
 
 ### Demo 2 – NDES vs. Cloud PKI
 
-Draw the classic Intune SCEP chain (device → Intune → NDES with connector → Entra application proxy → AD CS) next to Cloud PKI (device → Cloud PKI SCEP → issuing CA in the cloud). Ask: which parts break most often? (NDES, the connector, the proxy.)
+Show the classic Intune SCEP chain next to Cloud PKI – or draw it on the whiteboard step by step. Ask first: which parts break most often? (Application proxy, NDES, the connector.)
+
+![Classic SCEP through application proxy, NDES and connector compared with Cloud PKI](../Media/ndes-vs-cloud-pki.svg)
 
 ## Known issues
 

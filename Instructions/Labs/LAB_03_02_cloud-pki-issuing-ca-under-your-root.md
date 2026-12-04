@@ -17,14 +17,7 @@ lab:
 
 Follows [Configure Microsoft Cloud PKI – Bring your own CA](https://learn.microsoft.com/intune/cloud-pki/configure-byoca). Requires Lab 3.1. Steps in the Intune admin center and on **ROOTCA**.
 
-```text
-                 RootCA (offline, on-premises)
-                  │
-     ┌────────────┴─────────────┐
-   SubCA (AD CS)            Intune Issuing CA (Cloud PKI, BYOCA)
-   domain members:          Intune devices:
-   autoenrollment           SCEP profiles, CRL and AIA hosted by Microsoft
-```
+![RootCA signs SubCA on-premises and the Cloud PKI Intune Issuing CA](../../Media/pki-hierarchy.svg)
 
 ### Part A – Create the issuing CA in Intune
 
