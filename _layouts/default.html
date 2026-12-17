@@ -69,12 +69,11 @@
       {% endfor %}
       <h4>Reference</h4>
       <ul>
+        {% assign notes = site.pages | where_exp: "p", "p.path contains 'Instructions/Notes/'" | sort: "path" %}
+        {% for n in notes %}<li><a href="{{ n.url | relative_url }}"{% if n.url == page.url %} class="active"{% endif %}>{{ n.title | split: ' – ' | first }}</a></li>{% endfor %}
         {% assign concepts = site.pages | where_exp: "p", "p.path == 'Instructions/Concepts.md'" | first %}
         {% if concepts %}<li><a href="{{ concepts.url | relative_url }}"{% if concepts.url == page.url %} class="active"{% endif %}>Concepts</a></li>{% endif %}
         {% if appendix %}<li><a href="{{ appendix.url | relative_url }}"{% if appendix.url == page.url %} class="active"{% endif %}>Appendix</a></li>{% endif %}
-        <li><a href="https://learn.microsoft.com/windows-server/identity/ad-cs/" target="_blank" rel="noopener">AD CS documentation ↗</a></li>
-        <li><a href="https://learn.microsoft.com/intune/cloud-pki/" target="_blank" rel="noopener">Microsoft Cloud PKI ↗</a></li>
-        <li><a href="https://learn.microsoft.com/entra/identity/authentication/concept-certificate-based-authentication" target="_blank" rel="noopener">Entra CBA ↗</a></li>
       </ul>
       <h4>Trainer</h4>
       <ul>
