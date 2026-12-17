@@ -66,7 +66,7 @@ Details per path: slides *AD CS attack paths ESC1 to ESC15*. Find them in your o
 
 Since 2025, domain controllers accept a certificate for logon only if it is mapped to the user **strongly**:
 
-- the **SID extension** (1.3.6.1.4.1.311.25.2) – added by an enterprise CA to every certificate built from AD, and by Intune with `{{OnPremisesSecurityIdentifier}}` (as SAN URL `tag:microsoft.com,2022-09-14:sid:<SID>`), or
+- the **SID extension** (1.3.6.1.4.1.311.25.2) – added by an enterprise CA to every certificate built from AD, and by Intune with `{% raw %}{{OnPremisesSecurityIdentifier}}{% endraw %}` (as SAN URL `tag:microsoft.com,2022-09-14:sid:<SID>`), or
 - an explicit mapping in `altSecurityIdentities` by **issuer and serial number**, **SKI** or **SHA1 public key**.
 
 UPN or subject alone is no longer enough. Affects smart cards, Wi-Fi and VPN with NPS, and every logon that ends at the KDC (Lab 2.9).

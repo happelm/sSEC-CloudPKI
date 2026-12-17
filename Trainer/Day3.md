@@ -23,7 +23,7 @@ Show the classic Intune SCEP chain next to Cloud PKI – or draw it on the white
 ## Known issues
 
 - **Cloud Sync takes a few minutes** for the first cycle – start it before anything else (3.1).
-- **UPN suffix `smart.etc`** isn't verified in the tenant – the users get an `onmicrosoft.com` UPN. The SCEP profile uses `{{UserPrincipalName}}` from Entra ID, so CBA works with that UPN.
+- **UPN suffix `smart.etc`** isn't verified in the tenant – the users get an `onmicrosoft.com` UPN. The SCEP profile uses `{% raw %}{{UserPrincipalName}}{% endraw %}` from Entra ID, so CBA works with that UPN.
 - **MFA registration on WinAP1/2** needs the participants' phones (Authenticator).
 - **The root's CDP isn't reachable from the internet** – the Intune Issuing CA certificate carries `http://subca.smart.etc/…`. Accepted in the lab; in Entra ID the root is uploaded without CRL URL (3.2, 3.4). In production, publish the root CRL externally **before** signing the BYOCA CSR.
 - **Root validity for the BYOCA signature:** 10 years, then back to 15 (3.2, steps 4 and 7).

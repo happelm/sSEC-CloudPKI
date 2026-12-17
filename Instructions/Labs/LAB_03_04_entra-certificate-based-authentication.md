@@ -44,7 +44,7 @@ Follows [Set up Microsoft Entra certificate-based authentication](https://learn.
 
    **Save.**
 
-   *PrincipalName → userPrincipalName* means: Entra ID takes the UPN from the certificate's subject alternative name and looks for the user with this UPN. That's why the SCEP profile writes `{{UserPrincipalName}}` into the SAN.
+   *PrincipalName → userPrincipalName* means: Entra ID takes the UPN from the certificate's subject alternative name and looks for the user with this UPN. That's why the SCEP profile writes `{% raw %}{{UserPrincipalName}}{% endraw %}` into the SAN.
 
 ### Part C – Sign in with the certificate
 

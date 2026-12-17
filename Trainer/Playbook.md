@@ -22,7 +22,7 @@ Day 2 is the heavy day: 2.1–2.9 add up to about six hours of lab time. Options
 
 - Do 2.1 at the end of Day 1 – it needs only the running SubCA.
 - Show 2.5 (OCSP) as a demo; the concept matters more than the clicks.
-- Move 2.9 (strong mapping) to the start of Day 3 – it leads directly into the SCEP profile with `{{OnPremisesSecurityIdentifier}}` in 3.3.
+- Move 2.9 (strong mapping) to the start of Day 3 – it leads directly into the SCEP profile with `{% raw %}{{OnPremisesSecurityIdentifier}}{% endraw %}` in 3.3.
 - 2.10 (scripts) fits on Day 3 morning while Cloud Sync synchronizes (3.1).
 - 2.11 (ACME) is optional; show it if the group runs Linux or appliances.
 
@@ -40,7 +40,7 @@ Day 2 is the heavy day: 2.1–2.9 add up to about six hours of lab time. Options
 | Credential roaming | Kept, with S/MIME as the reason | The on-premises answer to one encryption key on several domain machines |
 | Smart card | DC certificate from *Kerberos Authentication v4* instead of *Domain Controller* (v1) | KDC Authentication EKU, v4 |
 | New | 1.3 Read a certificate, 2.8 Audit and harden (Locksmith, ESC1 shown defensively, ESC8 fixed), 2.9 Strong mapping, 2.10 Scripts, 2.11 ACME, 3.5 Phishing-resistant CBA and affinity, 3.6 Graph report | Topics of the updated slides now have labs |
-| SCEP profile | `{{OnPremisesSecurityIdentifier}}` as SAN URI; key usage and EKU separated; TPM KSP | KB5014754 enforcement 2025 |
+| SCEP profile | `{% raw %}{{OnPremisesSecurityIdentifier}}{% endraw %}` as SAN URI; key usage and EKU separated; TPM KSP | KB5014754 enforcement 2025 |
 | Licensing | Cloud PKI included in Microsoft 365 E5 since July 2026 | Was Intune Suite |
 
 ## Material outside the repo

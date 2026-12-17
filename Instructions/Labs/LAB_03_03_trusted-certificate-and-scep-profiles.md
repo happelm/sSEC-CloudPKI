@@ -39,7 +39,7 @@ Requires Lab 3.2. Steps in the Intune admin center and on **WinAP1** and **WinAP
 
 ### Part B – The SCEP profile
 
-5. Copy the SCEP URI: **Tenant administration → Cloud PKI → Intune Issuing CA → Properties → SCEP URI → Copy to clipboard**. Leave the placeholder `{{CloudPKIFQDN}}` in the URI as it is – Intune replaces it on the device.
+5. Copy the SCEP URI: **Tenant administration → Cloud PKI → Intune Issuing CA → Properties → SCEP URI → Copy to clipboard**. Leave the placeholder `{% raw %}{{CloudPKIFQDN}}{% endraw %}` in the URI as it is – Intune replaces it on the device.
 
 6. **Devices → Windows → Configuration → Create → New policy** → **Windows 10 and later**, **Templates → SCEP certificate**:
 
@@ -47,9 +47,9 @@ Requires Lab 3.2. Steps in the Intune admin center and on **WinAP1** and **WinAP
    |---|---|
    | Name | `SCEP – User – Intune Issuing CA` |
    | Certificate type | **User** |
-   | Subject name format | `CN={{UserName}},E={{EmailAddress}}` |
-   | Subject alternative name | **User principal name (UPN)** = `{{UserPrincipalName}}` |
-   | | **URI** = `{{OnPremisesSecurityIdentifier}}` |
+   | Subject name format | `CN={% raw %}{{UserName}}{% endraw %},E={% raw %}{{EmailAddress}}{% endraw %}` |
+   | Subject alternative name | **User principal name (UPN)** = `{% raw %}{{UserPrincipalName}}{% endraw %}` |
+   | | **URI** = `{% raw %}{{OnPremisesSecurityIdentifier}}{% endraw %}` |
    | Certificate validity period | **1 year** |
    | Key storage provider (KSP) | **Enroll to Trusted Platform Module (TPM) KSP if present, otherwise Software KSP** |
    | Key usage | **Digital signature**, **Key encipherment** |
@@ -64,11 +64,11 @@ Requires Lab 3.2. Steps in the Intune admin center and on **WinAP1** and **WinAP
 
    The settings in detail:
    - **Key usage** describes what the key may do (sign, encrypt keys); **extended key usage** describes what the certificate is for (client authentication, mail). They are two different extensions – don't mix them up.
-   - **`{{OnPremisesSecurityIdentifier}}`** puts the user's on-premises SID into the SAN as `tag:microsoft.com,2022-09-14:sid:<SID>`. That's the **strong mapping** from Lab 2.9: without it, a domain controller rejects this certificate for Wi-Fi, VPN or any other logon against Active Directory. Entra ID doesn't need it – but you don't want two profiles.
+   - **`{% raw %}{{OnPremisesSecurityIdentifier}}{% endraw %}`** puts the user's on-premises SID into the SAN as `tag:microsoft.com,2022-09-14:sid:<SID>`. That's the **strong mapping** from Lab 2.9: without it, a domain controller rejects this certificate for Wi-Fi, VPN or any other logon against Active Directory. Entra ID doesn't need it – but you don't want two profiles.
    - **TPM KSP** keeps the key in the TPM of the device. The virtual machines have a virtual TPM.
    - Every EKU in the profile must also be in the EKUs of the issuing CA (Lab 3.2, step 1), otherwise no certificate is issued.
 
-7. Optional: a second profile with **Certificate type Device**, subject `CN={{AAD_Device_ID}}`, SAN **DNS** = `{{DeviceName}}`, EKU **Client Authentication** – the typical machine certificate for Wi-Fi and VPN before the user signs in.
+7. Optional: a second profile with **Certificate type Device**, subject `CN={% raw %}{{AAD_Device_ID}}{% endraw %}`, SAN **DNS** = `{% raw %}{{DeviceName}}{% endraw %}`, EKU **Client Authentication** – the typical machine certificate for Wi-Fi and VPN before the user signs in.
 
 ### Part C – Check the result
 
