@@ -57,6 +57,16 @@ Cloud Sync, Intune enrollment, Cloud PKI issuing CA under your own root, SCEP pr
 | 3.5 | [Make CBA phishing-resistant](Instructions/Labs/LAB_03_05_make-cba-phishing-resistant.md) | 35 min |
 | 3.6 | [Report on Cloud PKI with Graph](Instructions/Labs/LAB_03_06_report-on-cloud-pki-with-graph.md) | 25 min |
 
+## Day notes
+
+Summary of each day with sources – the slide content in reading form.
+
+| Day | Notes |
+|---|---|
+| 1 | [Cryptography and the CA hierarchy](Instructions/Notes/DAY_01_notes.md) |
+| 2 | [Certificate lifecycle and security](Instructions/Notes/DAY_02_notes.md) |
+| 3 | [Hybrid PKI with Intune and Entra ID](Instructions/Notes/DAY_03_notes.md) |
+
 ## Reference
 
 - [Concepts](Instructions/Concepts.md)
